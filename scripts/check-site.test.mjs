@@ -11,6 +11,8 @@ async function files(folder) {
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? files(resolve(folder, entry.name)) : resolve(folder, entry.name)))).flat();
 }
 const htmlFiles = (await files(output)).filter(path => path.endsWith('.html'));
+const publicationCount = (await readdir(resolve('public/citations')))
+  .filter(path => path.endsWith('.bib')).length;
 
 test('all template page types are built', async () => {
   for (const path of ['index.html', 'research/index.html', 'research/multimodal-clinical-ai/index.html', 'research/quantitative-clinical-imaging/index.html', 'research/spatial-reasoning-reconstruction/index.html', 'research/synthetic-data-generation/index.html', 'publications/index.html', 'academic/index.html', 'writing/index.html', 'writing/interactive-radiology/index.html', 'writing/rufuspp/index.html', 'writing/pydrr/index.html', 'about/index.html', 'about/demo-resources/index.html', '404.html']) {
@@ -85,6 +87,10 @@ test('personalised bibliography matches the complete BibTeX library', async t =>
   const citationFiles = (await readdir(resolve('public/citations')))
     .filter(path => path.endsWith('.bib'))
     .sort();
+  assert.ok(
+    citationFiles.includes('2026-02-zhu2026ct.bib'),
+    'CT-Bench must remain second in the 2026 publication list',
+  );
   assert.equal(citationFiles.length, completeLibrary.entries.length);
 
   const importedKeys = [];
@@ -502,12 +508,12 @@ test('publication rows stay compact without shrinking action targets', () => {
 
 test('publication actions use papers, verified code and expandable abstracts', async () => {
   const html = await readFile(resolve(output, 'publications/index.html'), 'utf8');
-  assert.equal([...html.matchAll(/<article class="publication publication-no-year">/g)].length, 48);
-  assert.equal([...html.matchAll(/>BibTeX<\/a>/g)].length, 48);
+  assert.equal([...html.matchAll(/<article class="publication publication-no-year">/g)].length, publicationCount);
+  assert.equal([...html.matchAll(/>BibTeX<\/a>/g)].length, publicationCount);
   assert.doesNotMatch(html, /Complete BibTeX/);
   assert.match(html, /href="https:\/\/orcid\.org\/0000-0003-3968-1707"[^>]*>\s*ORCID/);
-  assert.equal([...html.matchAll(/>Abstract<\/summary>/g)].length, 48);
-  assert.equal([...html.matchAll(/>Paper<\/a>/g)].length, 48);
+  assert.equal([...html.matchAll(/>Abstract<\/summary>/g)].length, publicationCount);
+  assert.equal([...html.matchAll(/>Paper<\/a>/g)].length, publicationCount);
   assert.ok([...html.matchAll(/>Code<\/a>/g)].length >= 16);
   assert.doesNotMatch(html, />Summary<\/summary>|doi\.org\/TBD|href="[^"]*\\_/);
 });
@@ -515,7 +521,7 @@ test('publication actions use papers, verified code and expandable abstracts', a
 test('publication rows render every imported author without visual abbreviation', async () => {
   const html = await readFile(resolve(output, 'publications/index.html'), 'utf8');
   const authorRows = [...html.matchAll(/<p class="authors">([\s\S]*?)<\/p>/g)].map(match => match[1]);
-  assert.equal(authorRows.length, 48);
+  assert.equal(authorRows.length, publicationCount);
   for (const row of authorRows) assert.doesNotMatch(row, /\bet al\.|\u2026|>others</i);
 
   const config = await readFile(resolve('src/config.ts'), 'utf8');
