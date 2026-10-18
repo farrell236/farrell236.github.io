@@ -278,7 +278,16 @@ test('semantic and metadata essentials are present on every page', async () => {
     assert.ok(html.includes(`name="robots" content="${robots}"`));
     assert.ok(!html.includes('0001-01-01'));
     for (const img of html.matchAll(/<img\b[^>]*>/g)) assert.match(img[0], /alt="[^"]+"/);
-    assert.ok(!/<script(?![^>]*type="application\/ld\+json")/.test(html), 'No client runtime required');
+    const clientScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+      .filter(([, attributes]) => !attributes.includes('type="application/ld+json"'));
+    if (process.env.PUBLIC_IS_PREVIEW === 'false') {
+      assert.equal(clientScripts.length, 2, `Only Google Analytics runs on public pages: ${path}`);
+      assert.match(clientScripts[0][1], /^ async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-FHY6QR5GJ8"$/);
+      assert.equal(clientScripts[1][1], '');
+      assert.match(clientScripts[1][2], /gtag\('config', 'G-FHY6QR5GJ8'\);/);
+    } else {
+      assert.equal(clientScripts.length, 0, `Preview pages must not load tracking scripts: ${path}`);
+    }
   }
 });
 

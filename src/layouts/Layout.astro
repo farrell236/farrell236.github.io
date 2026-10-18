@@ -31,6 +31,18 @@ const person = {
 <html lang={site.language}>
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && !isPreview && (
+      <>
+        <!-- Google Analytics for the main website; project sites use their own tags. -->
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-FHY6QR5GJ8"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-FHY6QR5GJ8');
+        </script>
+      </>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
