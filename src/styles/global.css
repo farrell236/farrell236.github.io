@@ -207,6 +207,120 @@ main { min-width: 0; }
 .prose pre { border: var(--hairline) solid var(--separator); border-radius: var(--radius); padding: 1rem; overflow-x: auto; font-size: .875rem; }
 .prose code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; }
 .prose :not(pre) > code { background: var(--quiet); padding: .1rem .25rem; border-radius: var(--control-radius); }
+.page-heading .writing-meta { width: 100%; font-size: clamp(.8125rem, 4vw, .875rem); }
+.writing-meta span, .writing-meta time { white-space: nowrap; }
+.writing-meta .icon { display: inline-block; vertical-align: -.1em; width: .9em; height: .9em; }
+.spoiler { border-top: var(--hairline) solid var(--separator); }
+.prose sup:has(> a) { font-size: .75rem; line-height: 0; white-space: nowrap; }
+.prose sup a { margin-inline-start: .15em; text-decoration: none; font-weight: 500; }
+.prose sup a:hover, .prose sup a:focus-visible { text-decoration: underline; }
+.spoiler ol { padding-inline-start: 1.75rem; font-size: .9375rem; }
+.spoiler ol li + li { margin-top: .625rem; }
+.spoiler ol li::marker { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.spoiler summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.spoiler summary h2 { margin: 0; font-size: 1.125rem; font-weight: 500; }
+.spoiler summary:hover, .spoiler summary::after { color: var(--accent); }
+.spoiler summary::after { font-size: 1.25rem; }
+.spoiler table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9375rem; }
+.spoiler th, .spoiler td {
+  padding: .625rem .5rem;
+  border-bottom: var(--hairline) solid var(--separator);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.spoiler th { background: var(--quiet); font-weight: 500; }
+
+/* Git history diagrams. Only the connecting paths stretch with the article. */
+.git-graph {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  padding: .75rem;
+  background: color-mix(in srgb, var(--quiet) 45%, var(--surface));
+  border: var(--hairline) solid var(--separator);
+  border-radius: var(--radius);
+}
+.git-graph > svg { width: 100%; max-width: 42rem; margin: auto; color: var(--accent); }
+.git-graph path, .git-graph line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.git-graph circle { fill: var(--surface); stroke: currentColor; stroke-width: 2.5; }
+.git-graph .tip { fill: currentColor; }
+.git-graph .branch { color: light-dark(#087565, #52dbc2); }
+.git-graph .variant { color: light-dark(#7840b7, #c9aaff); }
+.git-graph .conflict { color: light-dark(#bd3048, #ff8da1); }
+.git-graph .old { color: var(--secondary); }
+.git-graph .dashed { stroke-dasharray: 4 6; }
+.git-graph text {
+  fill: var(--text);
+  font-size: clamp(.75rem, 3.6cqw, .9375rem);
+  text-anchor: middle;
+  font-weight: 500;
+}
+.git-graph .ref { fill: currentColor; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: clamp(.6875rem, 3.5cqw, .875rem); }
+.git-graph .start { text-anchor: start; }
+.git-graph .end { text-anchor: end; }
+.git-graph figcaption { margin: .5rem auto .125rem; max-width: 42rem; font-size: .875rem; line-height: 1.5; color: var(--secondary); }
+
+.timeline-meme {
+  width: 100%;
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  border-radius: .375rem;
+}
+.timeline-psa {
+  container-type: inline-size;
+  max-width: 34rem;
+  margin: 1.25rem auto 1.5rem;
+  background: #000;
+  color: #fff;
+  border-radius: .375rem;
+  overflow: hidden;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.timeline-psa > div, .timeline-psa figcaption {
+  padding: .8em .4em;
+  font-size: clamp(.75rem, 4.3cqw, 1.12rem);
+}
+.timeline-psa a { display: block; color: inherit; }
+.timeline-psa a:focus-visible { outline-offset: -3px; }
+.timeline-psa img { width: 100%; }
+/* Hide the original subtitle on the Captain America clip only. */
+.timeline-psa .letterbox-crop { aspect-ratio: 2.42; object-fit: cover; object-position: 50% 40%; }
+.timeline-psa span { display: none; }
+@media (max-width: 24rem) {
+  .timeline-psa { margin-inline: -1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-psa img { display: none; }
+  .timeline-psa span { display: inline; }
+}
+
+.film-still {
+  margin: 1.5rem auto;
+  max-width: 42rem;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.film-still img { width: 100%; height: auto; border-radius: var(--radius); }
+.film-still figcaption { margin-top: .625rem; }
+.film-still small { display: block; color: var(--secondary); margin-top: .25rem; }
+
 .back-link { margin-bottom: 1.5rem; }
 .project-hero { border-radius: 0; overflow: hidden; margin-block: 1.5rem 2rem; margin-inline: 0; }
 .project-hero .research-art { height: 20rem; }
@@ -225,9 +339,9 @@ main { min-width: 0; }
 .academic-row p { color: var(--secondary); font-size: .9375rem; margin-top: .5rem; }
 .academic-details { margin-top: .25rem; font-size: .9375rem; }
 .academic-details summary { display: flex; align-items: center; gap: .375rem; width: fit-content; min-height: 2.75rem; color: var(--accent); cursor: pointer; list-style: none; font-weight: 500; }
-.academic-details summary::-webkit-details-marker { display: none; }
-.academic-details summary::after { content: '+'; font-weight: 400; }
-.academic-details[open] summary::after { content: '−'; }
+.academic-details summary::-webkit-details-marker, .spoiler summary::-webkit-details-marker { display: none; }
+.academic-details summary::after, .spoiler summary::after { content: '+'; font-weight: 400; }
+.academic-details[open] summary::after, .spoiler[open] summary::after { content: '−'; }
 .academic-details ul { margin: 0 0 .5rem; padding-inline-start: 1.25rem; color: var(--secondary); }
 .academic-details li + li { margin-top: .375rem; }
 .academic-project-list strong { color: var(--text); font-weight: 500; }

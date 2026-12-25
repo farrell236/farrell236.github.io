@@ -341,21 +341,22 @@ test('Musings replaces Writing in user-facing navigation and headings', async ()
   assert.doesNotMatch(`${index}${archive}${article}`, />Writing<\/a>|<h1>Writing<\/h1>|>All writing<\/a>/);
 });
 
-test('project musings can link directly to external destinations', async () => {
+test('Musings links to local articles and external projects', async () => {
   const index = await readFile(resolve(output, 'index.html'), 'utf8');
   const archive = await readFile(resolve(output, 'writing/index.html'), 'utf8');
-  const homepageProjects = [
+  const latestMusings = [
+    '/writing/marvel-git/',
     'https://farrell236.github.io/interactive-rad/',
-    'https://farrell236.github.io/rufuspp/',
   ];
-  const hostedProjects = [
-    ...homepageProjects,
+  const allMusings = [
+    ...latestMusings,
+    'https://farrell236.github.io/rufuspp/',
     'https://github.com/farrell236/python-drr',
   ];
-  for (const href of hostedProjects) {
+  for (const href of allMusings) {
     assert.ok(archive.includes(`href="${href}"`), `Musings missing direct link: ${href}`);
   }
-  for (const href of homepageProjects) {
+  for (const href of latestMusings) {
     assert.ok(index.includes(`href="${href}"`), `Homepage missing direct link: ${href}`);
   }
 });

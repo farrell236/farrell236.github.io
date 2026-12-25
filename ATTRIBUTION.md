@@ -50,6 +50,33 @@ publishers and are not relicensed under Clearform's GPL license.
 | `canonical-reconstruction.webp` | [Hou et al., 2018](https://arxiv.org/abs/1709.06341) | Figure 10 |
 | `slice-to-volume.webp` | [Hou et al., 2017](https://arxiv.org/abs/1702.08891) | Figure 3 |
 
+## Musings
+
+The opening Captain America GIF in the Marvel Git article comes from
+*Spider-Man: Homecoming* (2017), [via Tenor](https://tenor.com/view/captain-america-sit-down-so-you-made-high-quality-gif-24634036).
+Section 2 uses [the Snap GIF from Pinterest](https://i.pinimg.com/originals/25/cb/2e/25cb2e8922b1ec72857c2bd229d3cb59.gif)
+(`thanos-snap.gif`) from *Avengers: Infinity War* (2018).
+The captioned animation in Section 4 (`classic-loki-gc.webp`) uses 3:00–3:20 of
+[TopMovieClips’ Classic Loki scene](https://www.youtube.com/watch?v=XlLy_qWBrR8&t=180s)
+from *Loki*, S1E5, “Journey Into Mystery” (2021). The Git commands are timed to the scene.
+
+The Marvel Git article uses a still from each film or series to illustrate its Git analogy.
+Marvel Studios and the respective rights holders retain copyright. The stills are in
+`public/images/marvel-git/`, with `kang-quantumania.jpg` in `public/images/`.
+
+| Still | Film or series | Source |
+| --- | --- | --- |
+| `sacred-timeline.webp` | *Loki* (Season 1) | [TVA screen design portfolio](https://www.darbyfui.com/loki) |
+| `thanos-snap.jpg` (reduced motion) | *Avengers: Infinity War* (2018) | [Looper](https://www.looper.com/148862/how-thanos-really-got-all-the-infinity-stones/) |
+| `time-heist.jpg` | *Avengers: Endgame* (2019) | [GamesRadar+](https://www.gamesradar.com/avengers-endgame-easter-eggs/) |
+| `loki-tesseract.jpg` | *Avengers: Endgame* (2019) | [Looper](https://www.looper.com/428081/ranking-lokis-greatest-mcu-moments/) |
+| `kang-quantumania.jpg` | *Ant-Man and the Wasp: Quantumania* (2023) | [Disney’s D23](https://d23.com/answering-import-ant-questions-about-marvel-studios-ant-man-and-the-wasp-quantumania/) |
+| `tva-branches.png` | *Loki* | [Screen Rant](https://static0.srcdn.com/wordpress/wp-content/uploads/2023/06/branching-timelines-in-the-tva-in-mcu-loki.png) |
+| `temporal-loom.jpg` | *Loki* (Season 2) | [TechRadar](https://www.techradar.com/streaming/disney-plus/loki-season-2s-temporal-loom-explained) |
+| `glorious-purpose.png` | *Loki*, S2E6, “Glorious Purpose” (2023) | [Popverse](https://www.thepopverse.com/movies-marvel-matters-loki-avengers-secret-wars-doomsday-doctor-doom) · Git meme captions added for the article |
+| `incursion.jpg` | *Doctor Strange in the Multiverse of Madness* (2022) | [The Direct](https://thedirect.com/article/captain-marvel-2-doctor-strange-2-incursion-scene) |
+| `doctor-doom.jpg` | *Avengers: Doomsday* (2026) | [Disney’s D23](https://d23.com/what-to-know-before-avengers-doomsday-premieres/) |
+
 ## Personal portrait
 
 `public/images/benjamin-hou.jpg` is Benjamin Hou's portrait, sourced from his
