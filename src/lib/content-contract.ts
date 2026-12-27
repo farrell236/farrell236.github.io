@@ -50,6 +50,15 @@ export const publicationSchema = z.object({
   links: z.array(link).default([]),
 });
 
+const socialImageSchema = z.object({
+  src: requiredText.regex(/^\/[^/]/, 'Use a site-relative image path starting with /'),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  type: z.enum(['image/jpeg', 'image/png', 'image/webp', 'image/gif']),
+  alt: requiredText,
+});
+export type SocialImage = z.infer<typeof socialImageSchema>;
+
 export const writingSchema = z.object({
   title: requiredText,
   description: requiredText,
@@ -57,6 +66,7 @@ export const writingSchema = z.object({
   category: requiredText,
   readingMinutes: z.number().int().positive().optional(),
   aiAssisted: z.boolean().default(false),
+  socialImage: socialImageSchema.optional(),
   // When present, listing cards bypass the local article and open this URL.
   externalUrl: requiredText.optional(),
   draft: z.boolean().default(false),

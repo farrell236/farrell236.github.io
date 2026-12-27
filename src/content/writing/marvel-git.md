@@ -5,6 +5,12 @@ published: 2026-12-24
 category: Software
 aiAssisted: true
 readingMinutes: 8
+socialImage:
+  src: /images/marvel-git/doctor-doom.jpg
+  width: 768
+  height: 432
+  type: image/jpeg
+  alt: Doctor Doom raises one arm beneath a green hood, his face hidden by a metal mask.
 ---
 
 The entire Marvel Cinematic Universe can be interpreted as one giant Git repository. Every historical event is a commit, every alternate timeline is a branch, and the Time Variance Authority (TVA) are the repository administrators.<sup>[[1]][loki-101]</sup>

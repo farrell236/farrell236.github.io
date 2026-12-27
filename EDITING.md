@@ -441,6 +441,19 @@ The social preview files are:
 Keep them synchronized. The PNG should remain 1200 × 630 pixels. The favicon is
 `public/favicon.svg`.
 
+To override the default preview for one Musings article, add `socialImage` to
+its frontmatter. Use the path relative to `public/` with a leading slash and
+the image’s actual pixel dimensions and MIME type.
+
+```yaml
+socialImage:
+  src: /images/marvel-git/doctor-doom.jpg
+  width: 768
+  height: 432
+  type: image/jpeg
+  alt: Doctor Doom raises one arm beneath a green hood, his face hidden by a metal mask.
+```
+
 After changing these assets, use a hard refresh when checking them. Social
 networks may retain an older preview until their caches expire.
 

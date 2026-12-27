@@ -17,7 +17,13 @@ interface Props { post: CollectionEntry<'writing'>; }
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Layout title={post.data.title} description={post.data.description} kind="article" published={post.data.published}>
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  kind="article"
+  published={post.data.published}
+  socialImage={post.data.socialImage}
+>
   <a class="text-link back-link" href={url('/writing/')}><Icon name="arrow-left" />All musings</a>
   <div class="page-heading">
     <h1>{post.data.title}</h1>

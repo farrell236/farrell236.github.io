@@ -307,10 +307,26 @@ test('heading outlines, identifiers and navigation remain consistent', async () 
   }
 });
 
-test('social image and preview indexing policy are complete', async () => {
-  const html = await readFile(resolve(output, 'index.html'), 'utf8');
-  const socialImage = html.match(/property="og:image" content="([^"]+)"/)[1];
-  assert.ok(new URL(socialImage).pathname.startsWith(`${base}/`));
+test('writing can override the default Open Graph and Twitter image', async () => {
+  for (const path of ['index.html', 'writing/interactive-radiology/index.html', 'writing/marvel-git/index.html']) {
+    const html = await readFile(resolve(output, path), 'utf8');
+    const marvel = path === 'writing/marvel-git/index.html';
+    const src = marvel ? '/images/marvel-git/doctor-doom.jpg' : '/social-preview.png';
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
+    const image = new URL(base + src, canonical).href;
+    const meta = key => html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1];
+    assert.equal(meta('og:image'), image, path);
+    assert.equal(meta('og:image:type'), marvel ? 'image/jpeg' : 'image/png', path);
+    assert.equal(meta('og:image:width'), marvel ? '768' : '1200', path);
+    assert.equal(meta('og:image:height'), marvel ? '432' : '630', path);
+    assert.match(meta('og:image:alt'), marvel ? /Doctor Doom/ : /\S/, path);
+    assert.equal(meta('twitter:card'), 'summary_large_image', path);
+    assert.equal(meta('twitter:image'), image, path);
+    assert.equal(meta('twitter:image:alt'), meta('og:image:alt'), path);
+  }
+});
+
+test('default social image and preview indexing policy are complete', async () => {
   const bytes = await readFile(resolve(output, 'social-preview.png'));
   assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
   assert.equal(bytes.readUInt32BE(16), 1200);
